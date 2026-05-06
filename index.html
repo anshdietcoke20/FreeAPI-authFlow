@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <link rel="stylesheet" href="style.css">
+    <title>FreeAPI - Authentication App</title>
+</head>
+<body>
+<div id="toast-container"></div>
+
+<div id="app">
+    <!-- When user is not logged in -->
+    <div class="card" id="auth-card">
+        <div class="brand">
+            <div class="brand-dot"></div>
+            <span class="brand-name">FreeAPI Auth Flow</span>
+        </div>
+
+        <h2 id="card-title">Welcome back!</h2>
+        <p id="card-sub"> Sign in to your account to continue</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+         <div id="login-form">
+            <div class="form-group">
+            <label for="l-username">Username</label>
+            <input type="text" id="l-username" placeholder="doejohn" />
+         </div>
+
+         <div class="form-group">
+              <label for="l-password">Password</label>
+            <input type="text" id="l-password" placeholder="********" />
+         </div>
+         <button class="btn" id="login-btn" onclick="handleLogin()">Sign In</button>
+    </div>
+
+    <!--Register form -->
+    <div id="register-form" class="hidden">
+        <div class="form-group">
+             <label for="r-username">Username</label>
+            <input type="text" id="r-username" placeholder="doejohn" />
+        </div>
+
+        <div class="form-group">
+            <label for="r-email">Email</label>
+            <input type="email" id="r-email" placeholder="user@example.com" />
+        </div>
+
+        <div class="form-group">
+             <label for="r-password">Password</label>
+            <input type="text" id="r-password" placeholder="min 8 characters" />
+        </div>
+
+        <div class="form-group">
+            <label for="r-role">Role</label>
+            <select id="r-role">
+                <option value="USER">User</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+        </div>
+        <button class="btn" id="register-btn" onclick="handleRegister()">Create Account</button>
+    </div>
+</div>
+
+<!--dashboard card: after login-->
+<div class="card hidden" id="dashboard-card">
+    <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-name">FreeAPI Auth Flow</span>
+    </div>
+
+    <!--Avatar card-->
+    <div class="avatar" id="user-avatar">?</div>
+    <div class="user-info">
+        <div class="user-name" id="user-name"> - </div>
+        <div class="user-email" id="user-email"> - </div>
+    </div>
+
+    <!--details grid-->
+    <div class="detail-grid">
+        <div class="detail-chip">
+            <div class="chip-label">Username</div>
+            <div class="chip-val" id="d-username"> - </div>
+        </div>
+
+        <div class="detail-chip">
+            <div class="chip-label">Role</div>
+            <div class="chip-val"><span class="role-badge" id="d-role"> - </span></div>
+        </div>
+
+         <div class="detail-chip">
+            <div class="chip-label">User ID</div>
+            <div class="chip-val" id="d-id"> - </div>
+        </div>
+
+         <div class="detail-chip">
+            <div class="chip-label">Verified</div>
+            <div class="chip-val" id="d-verified"> - </div>
+        </div>
+    </div>
+
+    <div class="divider">session active </div>
+
+    <button class="btn btn-logout" id="logout-btn" onclick="handleLogout()">Sign Out</button>
+</div>
+</div>
+
+<script src="./script.js"></script> 
+</body>
+</html>
